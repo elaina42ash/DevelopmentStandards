@@ -156,7 +156,7 @@ scope: General
 | Unity 异步 API、UniTask、任务生命周期、取消令牌及异常观察 | [Async.md](../Runtime/Async.md) |
 | 跨引擎可复用的业务并发、重入、状态有效性、幂等、取消及一致性原则 | [StateConsistency.md](../Runtime/StateConsistency.md) |
 | Unity 性能、GC、数据结构、执行频率、缓存、渲染、物理及并行计算 | [Performance.md](../Runtime/Performance.md) |
-| Unity 工程操作、手动引用绑定、自动查找限制及必要引用检查 | [ProjectConstraints.md](../Unity/ProjectConstraints.md) |
+| Unity 工程修改与影响分析、用户配置保护、序列化资产操作、工具使用、引用装配、配置生成、资源处理及 Unity 专项交付 | [ProjectConstraints.md](../Unity/ProjectConstraints.md) |
 | Odin Inspector 分组、字段显示、编辑期提示及相关约定 | [OdinInspector.md](../Unity/OdinInspector.md) |
 | Unity Prefab 根节点、对象封装、内部引用及交付边界 | [Prefab.md](../Unity/Prefab.md) |
 | Unity UI GameObject 命名、静态动态标识及区域 Root 组织 | [UIObjects.md](../Unity/UIObjects.md) |
@@ -170,7 +170,7 @@ scope: General
 | 具体事项 | 规范协作方式 |
 |---|---|
 | Manager 与 System 一般不强制配套；新建配置及资源框架有明确默认配套方案 | 通用职责继续生效，ConfigManager + ConfigSystem、AssetManager + AssetSystem 按专门默认架构建立，不推广到全部 System |
-| 禁止以自动查找替代手动引用；允许正常 Resources 或 Addressables 加载 | 按操作实际用途区分，资源加载职责、所有权及手动绑定约束共同生效 |
+| 保护用户明确指定的手动引用；允许按既有契约使用组件获取、Resources、Addressables、Factory、对象池及依赖注入 | 依据依赖性质、所有权、生命周期和既有装配契约判断；不得用正常动态资源访问替代缺失的手动引用，具体操作遵循 ProjectConstraints、ResourceManagement、ObjectPooling 及相关架构规范 |
 | 性能优化涉及异步请求及 UI | 资源及性能技术由性能规范定义，业务并发、额外限制、公开接口及 UI 变化分别遵守相应约束及授权 |
 | 提交结果与事件监听结果 | 状态提交规范定义提交职责和结果；事件规范定义分发及事实通知，异步和日志规范分别约束实际完成与诊断 |
 | 纯处理中的错误诊断 | 纯处理职责与日志权限共同约束，通常返回诊断数据，明确批准的专项诊断按其特定条件执行 |

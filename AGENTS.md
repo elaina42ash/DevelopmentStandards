@@ -55,7 +55,7 @@
 
 1. 新增及修改代码遵守[代码命名规范](Standards/Code/Naming.md)、[代码注释规范](Standards/Code/Comments.md)、[类的访问权限与公开接口规范](Standards/Code/AccessControl.md)及实际目录规范。中文注释、XML 文档、关键步骤编号及 Region 按 Comments.md 执行。
 2. Inspector 可见字段使用中文 `LabelText` 和完整 `Tooltip`，并遵守 Odin 分组规范；不得为了形式机械叠加 Group Attribute。
-3. Inspector、Prefab、场景及配置引用默认由明确装配和手动绑定提供。未经授权不得自动查找、自动绑定、自动修复或以静默默认值替代缺失引用；合法的明确路径资源加载遵循资源管理契约。
+3. Unity 项目应遵循用户指定及项目既有的依赖提供和装配契约。用户已经通过 Inspector、Prefab、场景或其他方式完成的引用及配置必须受到保护；未经授权不得擅自改变依赖提供方式、自动查找、自动绑定、自动修复或以静默默认值替代缺失依赖。合法的组件获取、明确路径资源加载、Factory、对象池及其他既有机制按实际契约使用。Unity 工程修改、序列化资产、CLI / MCP / Editor 操作、配置生成、资源导入及专项交付遵循 [Unity 项目约束](Standards/Unity/ProjectConstraints.md)。
 4. 不使用无依据的业务参数硬编码或不合理魔法数字。固定程序常量、设计配置、局部组件参数、运行时状态及数学字面量应按实际语义区分。用户明确指定的配置载体及存放位置优先于通用默认方案。
 5. 默认配置目录：SO、二进制及 JSON 配置资产按既有约定放在 `Assets/Resources/Configs/` 对应目录；原始 Excel 放在项目根目录 `Excel/`。已有项目契约和用户明确指定优先，具体加载及资源所有权遵循[配置数据管理规范](Standards/Runtime/Configuration.md)与[资源管理规范](Standards/Runtime/ResourceManagement.md)。
 6. 移动或重命名 Unity 资产时，保留 `.meta` 与 GUID，并检查场景、Prefab、ScriptableObject、Resources 路径、Addressables 地址、生成流程及其他引用影响。
@@ -139,7 +139,7 @@
 
 | 文档 | 适用范围 | 主定义职责 |
 |---|---|---|
-| [ProjectConstraints.md](Standards/Unity/ProjectConstraints.md) | Unity | Unity 工程操作、手动绑定及自动查找限制 |
+| [ProjectConstraints.md](Standards/Unity/ProjectConstraints.md) | Unity | Unity 工程修改与影响分析、用户配置保护、序列化资产操作、工具使用、引用装配、配置生成、资源处理及 Unity 专项交付 |
 | [OdinInspector.md](Standards/Unity/OdinInspector.md) | Unity | Inspector 分组及字段说明 |
 | [Prefab.md](Standards/Unity/Prefab.md) | Unity | Prefab 根节点、对象封装及内部引用 |
 | [UIObjects.md](Standards/Unity/UIObjects.md) | Unity | UI GameObject 命名及层级组织 |
@@ -159,6 +159,9 @@
 | 开发配置加载 | Configuration、DataContracts、ResourceManagement、DirectoryStructure、Async、Logging |
 | 修改 UI 交互 | UIChangeAuthorization、UIArchitecture、UIObjects、Prefab、ProjectConstraints；涉及限制或异步时补 ValidationAuthorization、StateConsistency、Async |
 | 修改 Prefab / Inspector | Prefab、OdinInspector、ProjectConstraints、DirectoryStructure、AccessControl、Comments |
+| 修改 Unity 工程文件、场景或序列化资产 | ProjectConstraints、AgentWorkflow、DirectoryStructure；涉及 Prefab、Inspector 或 UI 时补 Prefab、OdinInspector、UIObjects 及相关授权规范 |
+| 修改配置表、执行导表或代码生成 | Configuration、ProjectConstraints、DirectoryStructure、AgentWorkflow；涉及资源加载及释放时补 ResourceManagement、Performance |
+| 新增或批量处理 Unity 资源、修改 Importer 或 Import Preset | ProjectConstraints、ResourceManagement、Performance、DirectoryStructure、AgentWorkflow；涉及对象池及运行时实例时补 ObjectPooling |
 | 优化高频战斗计算 | TechnicalDesign、ProcessingRoles、Performance、DataContracts；实际提交或并发时补 StateCommit、StateConsistency |
 | 修改人物移动 | CharacterMovement、CoreRoles、ProcessingRoles、StateConsistency、Performance、ProjectConstraints |
 | 修改公共框架或公开接口 | AgentWorkflow、RulePriority、CoreRoles、AccessControl、对应框架专项规范及实际调用方规则 |
