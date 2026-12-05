@@ -43,7 +43,7 @@ scope: General
 ## C# 基础命名格式
 
 1. 命名空间、类、结构体、接口、方法、属性、事件和委托使用英文命名，并遵循项目统一的 C# 命名方式。
-2. 需要使用命名空间时，使用英文命名和 PascalCase，并按照“项目或框架 + 业务模块 + 子领域”的顺序组织，例如 `PregnancyFramework.EventSystem`、`Game.Mission.Runtime`。
+2. 需要使用命名空间时，使用英文命名和 PascalCase，并按照“项目或框架 + 业务模块 + 子领域”的顺序组织，例如 `GameFramework.EventSystem`、`Game.Mission.Runtime`。
 3. 类、结构体、方法、属性、事件和委托使用 PascalCase，例如 `EventCenter`、`EventArg`、`AddListener`、`CurrentMission`。
 4. 接口使用 `I` + PascalCase，并表达调用方能够依赖的能力或契约，例如 `IListener`、`IMissionStateProvider`。 接口的引入及可见性按实际能力与稳定调用契约确定，不机械为每个实现类型建立配套接口，具体遵循[类的访问权限与公开接口规范](AccessControl.md)。
 5. 方法参数、局部变量以及私有或受保护字段使用 camelCase，例如 `eventName`、`listenerId`、`eventTable`。
@@ -82,7 +82,7 @@ scope: General
 6. Agent 判断需要新增 `View`、`Presenter`、`ViewModel`、Model/View 分层或 MVP、MVVM、MVC 等表现层结构时，必须先说明拆分原因、类型职责、所有权、依赖方向、Prefab、场景和 Inspector 引用影响，以及保持现有结构不拆分的替代方案，并取得用户明确确认。
 7. 简单 UI 页面默认由具体 `PanelController` 或页面 `Controller` 负责页面生命周期、用户输入、业务系统调用和 UI 显示更新，不强制创建 View 或 Presenter。存在明确的独立表现职责或稳定分层需要时，可以按照已确认方案建立或拆分 UI 表现层职责，不要求等到页面复杂后才分层。无论是否分层，Controller 都遵循场景级单例约定，页面生命周期的组织职责不改变其场景级作用域。
 8. `Controller` 可以根据已经确定的业务状态或业务结果更新表现，但不得在 UI 层重新实现领域规则、修改权威业务状态或绕过业务 `System`。
-9. 场景对象、Prefab 根对象或 GameObject 所代表的主要业务对象，即使继承 `MonoBehaviour`、使用 Unity 生命周期、连接 Inspector 引用并控制规模合理的表现，也必须优先使用对象本身命名，例如 `FusionStar`、`PregnancyMemoryCard`、`CalendarDayItem`。
+9. 场景对象、Prefab 根对象或 GameObject 所代表的主要业务对象，即使继承 `MonoBehaviour`、使用 Unity 生命周期、连接 Inspector 引用并控制规模合理的表现，也必须优先使用对象本身命名，例如 `Character`、`Enemy`、`InventoryItem`。
 10. `MonoBehaviour`、可挂载性、Inspector 引用、Prefab 归属和 Unity 生命周期都是技术实现方式，不构成添加 `Module`、`Controller`、`View` 或其他职责后缀的理由。
 11. 如果一个类型是某个对象在项目中的唯一实现或主要实现，不得将其命名为 `XxxModule` 而不提供对应的 `Xxx` 对象类。
 12. 判断名称时必须先回答“这个类型代表谁”，再回答“它承担什么附加职责”。能够明确回答为某个业务对象时，直接使用对象名；只有无法作为对象本身成立时，才继续选择职责后缀。
