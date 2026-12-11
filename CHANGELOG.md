@@ -57,11 +57,23 @@
 
 **发布状态：** 本记录用于当前规范候选基线审阅；未升级 `VERSION`，未创建 Git Tag 或 GitHub Release。
 
+
+### Odin Inspector 配置与组织规范完善（候选，未发布）
+
+- 将 `Standards/Unity/OdinInspector.md` 的规范定位从分组与字段说明扩展为 Inspector 配置与组织规范，并重组为八个章节。
+- 保留原有分组层级、父级声明、分组常量、静态检查、Required、ValidateInput、InfoBox、引用状态区分、校验无副作用及编辑期与运行时边界等有效规则。
+- 补充字段中文 LabelText 与 Tooltip 的具体表达要求、ShowIf / HideIf / EnableIf / DisableIf / ReadOnly 的使用边界。
+- 补充字段排列、PropertyOrder、HorizontalGroup、TabGroup 的适用原则，以及 List、Dictionary、TableList、InlineProperty、InlineEditor 的展示与序列化边界。
+- 补充共享 ScriptableObject 保护、Inspector 静态检查和实际 Unity Inspector 验证范围要求。
+- 同步 `AGENTS.md`、`RulePriority.md` 与 `Comments.md` 中的规范名称及职责索引；其他专项规范保持不变。
+
+**发布状态：** 本记录用于当前规范候选基线审阅；未升级 `VERSION`，未创建 Git Tag 或 GitHub Release。
+
 ### 兼容性
 - 本次规范文档迁移不自动修改任何 Unity 项目代码。
 - 既有项目采用存量保护与增量治理；实际代码迁移须独立确认。
 
 ### 发布状态
 - 本文件记录的 `v1.0.0` 仍为候选基线，尚未正式发布。
-- 本次 Prefab 规范及变更记录已更新至 GitHub `main`；当前更新不代表创建正式版本。
+- 本次 Prefab、Odin Inspector 规范及相关索引和变更记录已更新至 GitHub `main`；当前更新不代表创建正式版本。
 - `VERSION` 保持 `1.0.0`；尚未创建 Git Tag 或 GitHub Release。
