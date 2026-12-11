@@ -142,7 +142,7 @@
 | [ProjectConstraints.md](Standards/Unity/ProjectConstraints.md) | Unity | Unity 工程修改与影响分析、用户配置保护、序列化资产操作、工具使用、引用装配、配置生成、资源处理及 Unity 专项交付 |
 | [OdinInspector.md](Standards/Unity/OdinInspector.md) | Unity | Inspector 分组、字段说明、编辑期校验、条件显示、布局及复杂对象展示 |
 | [Prefab.md](Standards/Unity/Prefab.md) | Unity | Prefab 根节点、对象封装及内部引用 |
-| [UIObjects.md](Standards/Unity/UIObjects.md) | Unity | UI GameObject 命名及层级组织 |
+| [UIObjects.md](Standards/Unity/UIObjects.md) | Unity | UI GameObject 命名、静态动态标识、页面与区域层级、Root、表现与交互组件组织及跨岗位接口 |
 | [CharacterMovement.md](Standards/Unity/CharacterMovement.md) | Unity | 人物控制、输入、时间域、运动后端及相机 |
 
 ## 任务与规范读取对应关系
