@@ -22,7 +22,7 @@ scope: General
 - [代码命名规范](Naming.md)：注释需要说明类型、成员及职责命名语义时适用。
 - [类的访问权限与公开接口规范](AccessControl.md)：注释涉及公开能力、调用方、访问范围及稳定契约时适用。
 - [技术实现方案设计与评估规范](../Design/TechnicalDesign.md)：注释需要记录重要设计模式、算法、数据结构及技术取舍时适用。
-- [Odin Inspector 分组规范](../Unity/OdinInspector.md)：字段同时暴露于 Inspector，需要保持源码注释与 Inspector 说明一致时适用。
+- [Odin Inspector 配置与组织规范](../Unity/OdinInspector.md)：字段同时暴露于 Inspector，需要保持源码注释与 Inspector 说明一致时适用。
 
 ## 适用范围与基本原则
 
@@ -271,7 +271,7 @@ var commitResult = progressCommitter.Commit(result);
 
 ## Inspector 与 Unity 专项注释
 
-1. **源码注释与 Inspector 说明分别保留。** 暴露在 Inspector 的字段应具有中文 `//` 源码注释，同时按[Odin Inspector 分组规范](../Unity/OdinInspector.md)提供中文 `LabelText`、完整 `Tooltip`、合法父子分组及确有需要的 `Required` 等 Attribute。Tooltip 不替代源码注释，源码注释也不替代 Inspector 操作说明。
+1. **源码注释与 Inspector 说明分别保留。** 暴露在 Inspector 的字段应具有中文 `//` 源码注释，同时按[Odin Inspector 配置与组织规范](../Unity/OdinInspector.md)提供中文 `LabelText`、完整 `Tooltip`、合法父子分组及确有需要的 `Required` 等 Attribute。Tooltip 不替代源码注释，源码注释也不替代 Inspector 操作说明。
 2. 源码注释重点说明字段的技术及业务用途、依赖归属和实际使用契约；LabelText 说明编辑器中的字段名称；Tooltip 按实际需要说明应绑定的对象、用途、单位、默认含义及生效条件。三者应保持语义一致，不机械复制同一长段文字。
 3. 必需引用、可选引用、运行时注入和正常资源加载须分别描述。只说明真实的绑定及配置要求，不在 Tooltip、Required 或其他提示中自行设定未经确认的范围、层级、名称、限制或业务拒绝条件。Odin 校验及运行时检查继续遵守其专门规范。
 4. Unity 生命周期方法、事件响应、对象池租用和归还、异步取消及清理等方法使用 XML 注释，并在必要关键步骤说明实际行为、有效期及资源责任。不要只写“Unity 自带方法”“启用时调用”，应说明该类型为何在相应时机执行对应操作。
