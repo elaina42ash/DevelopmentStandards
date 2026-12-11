@@ -69,11 +69,23 @@
 
 **发布状态：** 本记录用于当前规范候选基线审阅；未升级 `VERSION`，未创建 Git Tag 或 GitHub Release。
 
+
+### UI 对象组织与交付规范完善（候选，未发布）
+
+- 将 `Standards/Unity/UIObjects.md` 扩展为八章节结构，明确 UI GameObject 命名、静态与动态分类、页面与区域层级、Root 容器、表现与交互组件组织、跨岗位接口及修改交付边界。
+- 保留原有中文命名、默认组件前缀、静态与动态判断、父子对象独立判断、自定义容器、Root 命名与职责、嵌套意义及既有 UI 结构保护等有效规则。
+- 补充单个 GameObject 主要组件前缀、页面根对象与业务对象命名、Root 的布局及整组表现控制边界、表现与交互组件共存条件。
+- 补充 UI 组件引用、RectTransform、层级路径、动画绑定等跨岗位接口类型，以及维护方、使用方和内部结构自主维护边界。
+- 将 `Prefab.md` 中 UI 表现组件与交互组件的具体组织规则归口至 `UIObjects.md`，Prefab 专项保留通用对象封装和职责分层。
+- 同步 `AGENTS.md` 与 `RulePriority.md` 中的 UIObjects 专项职责索引；UIArchitecture、UIChangeAuthorization、ProjectConstraints 及其他专项规范保持不变。
+
+**发布状态：** 本记录用于当前规范候选基线审阅；未升级 `VERSION`，未创建 Git Tag 或 GitHub Release。
+
 ### 兼容性
 - 本次规范文档迁移不自动修改任何 Unity 项目代码。
 - 既有项目采用存量保护与增量治理；实际代码迁移须独立确认。
 
 ### 发布状态
 - 本文件记录的 `v1.0.0` 仍为候选基线，尚未正式发布。
-- 本次 Prefab、Odin Inspector 规范及相关索引和变更记录已更新至 GitHub `main`；当前更新不代表创建正式版本。
+- 本次 Prefab、Odin Inspector、UIObjects 规范及相关索引和变更记录已更新至 GitHub `main`；当前更新不代表创建正式版本。
 - `VERSION` 保持 `1.0.0`；尚未创建 Git Tag 或 GitHub Release。
