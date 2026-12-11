@@ -49,7 +49,7 @@ scope: Unity
 
 1. **根节点承担整体对象身份。** 根节点代表 Prefab 所封装的整体对象，提供整体 Transform 基准、必要的对象配置，以及按实际需要设置的对象级使用入口。
 2. **不增加冗余根节点。** 不为了强调根节点身份，在 Prefab 内再创建一个同名或带 `Root`、`PrefabRoot` 后缀的包裹 GameObject。根节点身份由其在 Prefab 层级中的位置表达。
-3. **资产与根节点名称保持一致。** 默认情况下，Prefab 资产文件名（不含扩展名）与根节点 GameObject 使用相同的对象业务名称，不添加 `Root`、`PrefabRoot`、`Prefab` 等冗余后缀。项目已经明确采用的资产前缀或特殊命名契约继续沿用，不因本条擅自重命名既有资产。
+3. **资产与根节点名称保持一致。** 默认情况下，Prefab 资产文件名（不含扩展名）与根节点 GameObject 使用相同的对象业务名称，不添加 `Root`、`PrefabRoot`、`Prefab` 等冗余后缀。项目已经明确采用的资产前缀或特殊命名契约继续沿用，不因本条擅自重命名既有资产。通过 Addressables 加载的 Prefab 及其资源，文件名、各级目录名和登记地址均使用无方括号的名称，并遵循项目既有资源地址契约。
 4. **根节点对象脚本使用对象名称。** 当根节点需要对象级脚本时，C# 类型使用该对象的英文 PascalCase 业务名称，例如 `CharacterCard.cs`、`Character.cs`。不因脚本继承 `MonoBehaviour`、挂载于 Prefab 或负责连接内部组件而默认添加 `Controller`、`Module`、`View` 等职责后缀。
 5. **职责后缀必须符合真实角色。** `Controller`、`Module`、`View` 等名称只在类型实际符合对应专项规范定义时使用。Prefab 对象脚本不因负责对象级协调就自动成为场景级 Controller；Module 也不等同于所有可挂载组件。具体遵循[核心职责与单例规范](../Architecture/CoreRoles.md)及[代码命名规范](../Code/Naming.md)。
 6. **不强制根节点脚本。** 纯表现、纯数据承载或不需要对象级行为入口的 Prefab，可以不挂载对象脚本。不得为了统一结构而创建空壳脚本。
