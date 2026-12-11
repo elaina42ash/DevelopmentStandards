@@ -157,7 +157,7 @@ scope: General
 | 跨引擎可复用的业务并发、重入、状态有效性、幂等、取消及一致性原则 | [StateConsistency.md](../Runtime/StateConsistency.md) |
 | Unity 性能、GC、数据结构、执行频率、缓存、渲染、物理及并行计算 | [Performance.md](../Runtime/Performance.md) |
 | Unity 工程修改与影响分析、用户配置保护、序列化资产操作、工具使用、引用装配、配置生成、资源处理及 Unity 专项交付 | [ProjectConstraints.md](../Unity/ProjectConstraints.md) |
-| Odin Inspector 分组、字段显示、编辑期提示及相关约定 | [OdinInspector.md](../Unity/OdinInspector.md) |
+| Odin Inspector Inspector 分组、字段说明、编辑期校验、条件显示、布局及复杂对象展示 | [OdinInspector.md](../Unity/OdinInspector.md) |
 | Unity Prefab 根节点、对象封装、内部引用及交付边界 | [Prefab.md](../Unity/Prefab.md) |
 | Unity UI GameObject 命名、静态动态标识及区域 Root 组织 | [UIObjects.md](../Unity/UIObjects.md) |
 | Unity 人物控制、输入消费、时间域、运动后端及相机 | [CharacterMovement.md](../Unity/CharacterMovement.md) |
