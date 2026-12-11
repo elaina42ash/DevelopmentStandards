@@ -45,6 +45,18 @@
 - 在 `AGENTS.md` 的新建业务 System 任务索引中补充权威状态与数据契约的条件读取要求。
 - 增加关键规则级迁移追踪材料，辅助核对原始条款与最终主定义。
 
+
+### Prefab 专项规则完善（本地候选，未发布）
+
+- 将 `Standards/Unity/Prefab.md` 扩展为九章节结构，明确 Prefab 对象封装、根节点与命名、职责层级、组件组织及内部协作。
+- 明确对象级逻辑组件默认挂载根节点、根节点统一协调跨组件操作，以及 Prefab 内部固定依赖的 Inspector 显式装配原则。
+- 补充运行时初始化、状态所有权、实例与租用生命周期、异步任务及资源清理边界。
+- 明确 Prefab 对外入口、跨岗位接口的维护方与使用方、Nested Prefab、Prefab Variant 和 Instance Override 的适用边界。
+- 补充按业务领域组织资产、既有资产保护及轻量化交付要求。
+- 保持 `ProjectConstraints.md`、`CoreRoles.md`、`Naming.md`、`DirectoryStructure.md`、UI 及运行时其他专项规范不变；由 Prefab 专项规范引用其既有主定义。
+
+**发布状态：** 本记录用于当前规范候选基线审阅；未升级 `VERSION`，未创建 Git Tag 或 GitHub Release。
+
 ### 兼容性
 - 本次规范文档迁移不自动修改任何 Unity 项目代码。
 - 既有项目采用存量保护与增量治理；实际代码迁移须独立确认。
