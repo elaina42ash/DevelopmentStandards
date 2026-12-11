@@ -27,7 +27,7 @@ scope: Unity
 - [核心职责与单例规范](../Architecture/CoreRoles.md)：对象脚本、Controller、Module、System 等职责边界。
 - [代码命名规范](../Code/Naming.md)：C# 对象类型及职责命名。
 - [类的访问权限与公开接口规范](../Code/AccessControl.md)：内部封装、公开成员和接口边界。
-- [Unity UI 对象命名与层级规范](UIObjects.md)：UI GameObject 命名、表现组件和区域容器。
+- [Unity UI 对象组织与交付规范](UIObjects.md)：UI GameObject 命名、表现组件和区域容器。
 - [UI 表现层架构规范](../Architecture/UIArchitecture.md)：UI Controller、View、Presenter 的职责边界。
 - [技术实现方案设计与评估规范](../Design/TechnicalDesign.md)：组合、继承、接口及抽象选型。
 - [异步业务与状态一致性规范](../Runtime/StateConsistency.md)：业务状态、执行状态及对象生命周期之间的一致性。
@@ -53,7 +53,7 @@ scope: Unity
 4. **根节点对象脚本使用对象名称。** 当根节点需要对象级脚本时，C# 类型使用该对象的英文 PascalCase 业务名称，例如 `CharacterCard.cs`、`Character.cs`。不因脚本继承 `MonoBehaviour`、挂载于 Prefab 或负责连接内部组件而默认添加 `Controller`、`Module`、`View` 等职责后缀。
 5. **职责后缀必须符合真实角色。** `Controller`、`Module`、`View` 等名称只在类型实际符合对应专项规范定义时使用。Prefab 对象脚本不因负责对象级协调就自动成为场景级 Controller；Module 也不等同于所有可挂载组件。具体遵循[核心职责与单例规范](../Architecture/CoreRoles.md)及[代码命名规范](../Code/Naming.md)。
 6. **不强制根节点脚本。** 纯表现、纯数据承载或不需要对象级行为入口的 Prefab，可以不挂载对象脚本。不得为了统一结构而创建空壳脚本。
-7. **内部节点按用途命名。** 子节点名称表达其对象、空间、表现或功能职责，不机械添加 `Root`、`Object` 等后缀。UI GameObject 继续遵循[Unity UI 对象命名与层级规范](UIObjects.md)；其中用于 UI 区域归类的 `Root` 容器规则仍然有效，不与 Prefab 根节点命名规则混淆。
+7. **内部节点按用途命名。** 子节点名称表达其对象、空间、表现或功能职责，不机械添加 `Root`、`Object` 等后缀。UI GameObject 继续遵循[Unity UI 对象组织与交付规范](UIObjects.md)；其中用于 UI 区域归类的 `Root` 容器规则仍然有效，不与 Prefab 根节点命名规则混淆。
 
 命名示例：
 
