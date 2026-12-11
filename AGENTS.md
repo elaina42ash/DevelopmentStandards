@@ -25,7 +25,7 @@
 4. 新增或修改代码时，必须遵守代码命名规范和代码注释规范。 新增类型、成员及公开契约时，同时遵守[类的访问权限与公开接口规范](Standards/Code/AccessControl.md)。 新建文件及目录归属同时遵守[代码目录组织与文件归属规范](Standards/Code/DirectoryStructure.md)。 日志记录、失败结果及异常处理同时遵守[Unity 日志与异常处理规范](Standards/Runtime/Logging.md)。 中文注释的完整覆盖、XML 文档、关键步骤编号、职责区域及重要技术设计说明遵循[代码注释规范](Standards/Code/Comments.md)；不得借补注释扩大已确认的修改范围。
 5. 不允许使用无依据的业务参数硬编码和不合理的魔法数字。应按照实际语义区分固定程序常量、设计配置、局部组件参数、运行时状态及正常数学或程序字面量。配置承载形式、存放位置及读取方式遵循用户明确要求、项目已有配置契约及[配置数据管理规范](Standards/Runtime/Configuration.md)。 配置及原始数据的默认文件目录同时遵循[代码目录组织与文件归属规范](Standards/Code/DirectoryStructure.md)，不因默认目录变更用户指定的配置形式或已有配置契约。
 6. 代码结构和设计思路应优先复用项目已有适用且稳定的代码、架构及技术契约，不允许脱离现有架构擅自另起一套。已有技术实现差异与实际架构冲突应分别判断；不得因保护已有实现而扩大历史违规，也不得借落实规范擅自重构已有项目。具体遵循[规则优先级与冲突处理规范](Standards/Governance/RulePriority.md)。
-7. 暴露在 Inspector 面板上的字段必须使用中文 `LabelText` 和完整 `Tooltip`，并按照[Odin Inspector 分组规范](Standards/Unity/OdinInspector.md)组织。不得为了满足形式要求而机械叠加 `FoldoutGroup`、`BoxGroup` 或其他 Group Attribute。 Inspector 的中文字段说明与源码注释应分别保留并保持语义一致，具体遵循[代码注释规范](Standards/Code/Comments.md)。
+7. 暴露在 Inspector 面板上的字段必须使用中文 `LabelText` 和完整 `Tooltip`，并按照[Odin Inspector 配置与组织规范](Standards/Unity/OdinInspector.md)组织。不得为了满足形式要求而机械叠加 `FoldoutGroup`、`BoxGroup` 或其他 Group Attribute。 Inspector 的中文字段说明与源码注释应分别保留并保持语义一致，具体遵循[代码注释规范](Standards/Code/Comments.md)。
 8. 修改现有公共基础模块、跨业务共享接口或全局配置前，必须提前向用户报备修改范围、修改原因、受影响调用方和潜在风险。业务模块内部修改在用户已经确认的任务范围内无需额外报备；如果修改会影响其他业务模块、公共数据结构、共享 Prefab、共享场景对象或全局运行行为，仍须按公共基础模块修改进行报备。新增供多个业务模块共同使用的公共基础能力时，也必须提前报备其职责、依赖关系和引入原因。“业务模块内部修改无需额外报备”仅适用于已经确认的修改范围，不构成对 UI 状态、交互方式或界面结构变更的默认授权。涉及这些变更时，必须遵守[UI 与交互变更授权规范](Standards/Governance/UIChangeAuthorization.md)。新增校验或附加限制时，还必须遵守[校验与附加限制授权规范](Standards/Governance/ValidationAuthorization.md)，不得将任务范围内的实现授权解释为自行新增限制的授权。 公开接口的访问范围、签名或实际行为契约发生变化时，即使名称及签名未变，也应按实际调用影响执行报备与确认，具体遵循[类的访问权限与公开接口规范](Standards/Code/AccessControl.md)。 配置载体迁移、权威来源变更、配置框架调整、生成契约及跨业务共享配置的修改，还须遵守[配置数据管理规范](Standards/Runtime/Configuration.md)，不得将用户对单项配置的授权扩大为其他配置或公共框架的改造授权。 性能优化不构成扩大任务授权的依据；涉及公共资源框架、对象池、调度、资源所有权、画质、物理及其他全局设置变化时，具体遵循[性能与内存管理规范](Standards/Runtime/Performance.md)、[对象池规范](Standards/Runtime/ObjectPooling.md)、[资源管理规范](Standards/Runtime/ResourceManagement.md)，仍须按实际影响报备并确认。
 9. 新增、移动、重命名或删除文件及目录时，应明确实际职责归属、维护来源、目标位置及相关引用影响，并遵守[代码目录组织与文件归属规范](Standards/Code/DirectoryStructure.md)。目录规范不构成主动整理已有项目、迁移配置资源、改变生成目标或扩大任务范围的授权。 全部项目修改还须遵守[AI 修改与交付规范](Standards/Governance/AgentWorkflow.md)中的已有成果保护、多 Agent 协作、版本管理、工具权限、静态审查及交付要求。
 
@@ -140,7 +140,7 @@
 | 文档 | 适用范围 | 主定义职责 |
 |---|---|---|
 | [ProjectConstraints.md](Standards/Unity/ProjectConstraints.md) | Unity | Unity 工程修改与影响分析、用户配置保护、序列化资产操作、工具使用、引用装配、配置生成、资源处理及 Unity 专项交付 |
-| [OdinInspector.md](Standards/Unity/OdinInspector.md) | Unity | Inspector 分组及字段说明 |
+| [OdinInspector.md](Standards/Unity/OdinInspector.md) | Unity | Inspector 分组、字段说明、编辑期校验、条件显示、布局及复杂对象展示 |
 | [Prefab.md](Standards/Unity/Prefab.md) | Unity | Prefab 根节点、对象封装及内部引用 |
 | [UIObjects.md](Standards/Unity/UIObjects.md) | Unity | UI GameObject 命名及层级组织 |
 | [CharacterMovement.md](Standards/Unity/CharacterMovement.md) | Unity | 人物控制、输入、时间域、运动后端及相机 |
