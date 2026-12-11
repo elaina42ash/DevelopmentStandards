@@ -21,7 +21,7 @@
 
 1. 任何修改项目文件、脚本、Prefab、场景、配置表或资源之前，必须先经过用户确认。 具体任务级授权、实施确认及有效范围遵循[AI 修改与交付规范](Standards/Governance/AgentWorkflow.md)。已确认任务范围内的正常实现细节无需逐文件或逐方法重复请示，不解除各专项变更授权。 规则性质、适用范围、优先关系、用户规则决策及例外，统一遵循前述[规则优先级与冲突处理规范](Standards/Governance/RulePriority.md)；明确规则决策不自动取得实施授权。
 2. 修改前必须先说明修改范围、影响范围和修改原因，并给出计划或代码供用户审查。 按[AI 修改与交付规范](Standards/Governance/AgentWorkflow.md)先开展需求分析、项目调查及技术实现方案设计与评估，再提出具体修改方案；方案详细程度按实际任务规模和影响确定。 具体技术设计、外部研究、设计模式、算法、数据结构及方案评估遵循[技术实现方案设计与评估规范](Standards/Design/TechnicalDesign.md)。
-3. **禁止 Agent 主动编译及执行编译、运行验证。** 在需求分析、项目调查、技术方案设计、实施、静态审查及交付的全部阶段，Agent 不得主动调用 Unity 编译、`dotnet`、`MSBuild`、Unity Console 编译诊断、语言服务器编译诊断或其他方式主动编译、检查编译错误、执行构建、运行项目或测试。正常且已授权的文件写入、资源修改等操作若被 Unity 自身被动触发自动编译，允许该附带行为；不得为取得编译结果而主动刷新、重新编译、构建或查询诊断。主动编译及实际运行验证由用户手动完成；Agent 仅分析用户提供的编译结果、错误信息及运行证据。静态审查、工具权限及被动 Unity 编译边界遵循[AI 修改与交付规范](Standards/Governance/AgentWorkflow.md)。
+3. **Agent 默认拥有编译、编译诊断、项目运行及测试权限。** Agent 可以根据任务需要使用项目真实工程环境进行编译，读取 Unity Console、Editor.log 及相关诊断，进入 Play Mode、运行游戏并执行自动化和业务级验证，无需针对每次操作单独授权。不得脱离真实工程环境创建临时 C# 工程模拟 Unity 编译。Agent 可以在当前任务及实际依赖范围内自主修复相关编译和测试问题，并在任务结束后清理本任务创建且不再需要的临时测试产物。工具优先使用 CLI / MCP；禁止使用 Computer Use，缺少合适的非 GUI 执行方式时如实报告，不得以 Computer Use 兜底。Player Build、完整打包、发布及主动性能基准 / Profiler 采集不属于本条默认权限，具体遵循[AI 修改与交付规范](Standards/Governance/AgentWorkflow.md)。
 4. 新增或修改代码时，必须遵守代码命名规范和代码注释规范。 新增类型、成员及公开契约时，同时遵守[类的访问权限与公开接口规范](Standards/Code/AccessControl.md)。 新建文件及目录归属同时遵守[代码目录组织与文件归属规范](Standards/Code/DirectoryStructure.md)。 日志记录、失败结果及异常处理同时遵守[Unity 日志与异常处理规范](Standards/Runtime/Logging.md)。 中文注释的完整覆盖、XML 文档、关键步骤编号、职责区域及重要技术设计说明遵循[代码注释规范](Standards/Code/Comments.md)；不得借补注释扩大已确认的修改范围。
 5. 不允许使用无依据的业务参数硬编码和不合理的魔法数字。应按照实际语义区分固定程序常量、设计配置、局部组件参数、运行时状态及正常数学或程序字面量。配置承载形式、存放位置及读取方式遵循用户明确要求、项目已有配置契约及[配置数据管理规范](Standards/Runtime/Configuration.md)。 配置及原始数据的默认文件目录同时遵循[代码目录组织与文件归属规范](Standards/Code/DirectoryStructure.md)，不因默认目录变更用户指定的配置形式或已有配置契约。
 6. 代码结构和设计思路应优先复用项目已有适用且稳定的代码、架构及技术契约，不允许脱离现有架构擅自另起一套。已有技术实现差异与实际架构冲突应分别判断；不得因保护已有实现而扩大历史违规，也不得借落实规范擅自重构已有项目。具体遵循[规则优先级与冲突处理规范](Standards/Governance/RulePriority.md)。
@@ -181,4 +181,4 @@
 
 通用规范由 GitHub `DevelopmentStandards` 仓库权威维护；本地 Codex Home 是受控部署副本。规范修改、Git 操作、版本发布及本地部署分别遵循授权。规范更新不自动触发已有项目代码迁移；存量保护、增量遵守、项目固定版本及迁移边界见 [StandardsMaintenance.md](Standards/Governance/StandardsMaintenance.md)。
 
-项目任务交付必须真实说明修改文件、核心实现、实际影响、手动绑定及验证步骤、静态审查和剩余风险。Agent 不得主动编译、查询编译错误、运行项目或执行测试；用户手动完成实际验证。交付要求详见[AI 修改与交付规范](Standards/Governance/AgentWorkflow.md)。
+项目任务交付必须真实说明修改文件、核心实现、实际影响、手动绑定、静态审查，以及实际执行的编译、诊断、运行和测试结果。Agent 应按任务规模自主完成允许的验证；仅将确实需要用户专属设备、账号、外部环境或当前不可用工具的事项列为用户手动验证。交付要求详见[AI 修改与交付规范](Standards/Governance/AgentWorkflow.md)。
