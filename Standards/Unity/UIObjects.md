@@ -130,12 +130,13 @@ scope: Unity
 ~~~text
 设置页面
 └── 内容区域Root
-    ├── [Button]静态_关闭按钮
-    │   ├── Image
-    │   └── [Text (TMP)]静态_关闭文字
-    └── [Button]静态_独立图标按钮
-        └── [Image]静态_按钮图标
+    ├── [Button]静态_确认按钮
+    │   └── [Text (TMP)]静态_确认文字
+    └── [Button]静态_关闭按钮
+        └── [Image]静态_关闭图标
 ~~~
+
+第一个 Button GameObject 可以同时挂载 Button 和 Image；其子节点只负责显示文字。第二个示例将交互区域与图标表现分开组织。
 
 以上示例中的 Button 与 Image 可以共存于同一个交互 GameObject；当表现与交互区域需要分离时，才分别建立对应对象。具体表现组件仍位于业务根节点下的子节点。
 
