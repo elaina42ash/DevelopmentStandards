@@ -159,7 +159,7 @@ scope: General
 | Unity 工程修改与影响分析、用户配置保护、序列化资产操作、工具使用、引用装配、配置生成、资源处理及 Unity 专项交付 | [ProjectConstraints.md](../Unity/ProjectConstraints.md) |
 | Inspector 分组、字段说明、编辑期校验、条件显示、布局及复杂对象展示 | [OdinInspector.md](../Unity/OdinInspector.md) |
 | Unity Prefab 根节点、对象封装、内部引用及交付边界 | [Prefab.md](../Unity/Prefab.md) |
-| Unity UI GameObject 命名、静态动态标识及区域 Root 组织 | [UIObjects.md](../Unity/UIObjects.md) |
+| Unity UI GameObject 命名、静态动态标识、页面与区域层级、Root 容器、表现与交互组件组织及跨岗位接口 | [UIObjects.md](../Unity/UIObjects.md) |
 | Unity 人物控制、输入消费、时间域、运动后端及相机 | [CharacterMovement.md](../Unity/CharacterMovement.md) |
 
 4. 其他规范可以引用主定义、保留必要简要提醒或说明主规则在自身专业场景中的应用，避免分别维护相互独立且可能不一致的同义规则。引用不改变原规则的性质；不得以职责归口为由忽略仍然有效的专项条件。存在可以核实的旧重复描述时按真实主定义及明确替代关系处理，并报告文档不一致；多个独立有效规定互不兼容时按冲突机制处理。
