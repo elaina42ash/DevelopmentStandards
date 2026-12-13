@@ -24,6 +24,7 @@ scope: General
 ### 条件协作
 - [业务处理职责与基础处理实现规范](../Architecture/ProcessingRoles.md)
 - [代码目录组织与文件归属规范](DirectoryStructure.md)
+- [Unity UI 经典 MVVM 架构与数据绑定规范](../Unity/UIMVVM.md)：Unity View、ViewModel、Factory、BindingScope 与适配器的访问契约。
 
 
 ## 适用范围与已有实现保护

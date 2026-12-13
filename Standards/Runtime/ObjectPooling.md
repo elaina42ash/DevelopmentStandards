@@ -24,6 +24,7 @@ scope: Unity
 - [异步业务与状态一致性规范](StateConsistency.md)
 - [EventSystem 与事件协作规范](../Architecture/EventSystem.md)
 - [Unity 性能与内存管理规范](Performance.md)
+- [Unity UI 经典 MVVM 架构与数据绑定规范](../Unity/UIMVVM.md)：ItemView 复用、BindingScope 回收及 ItemViewModel 所有权。
 
 ## 对象池的引入及职责归属
 

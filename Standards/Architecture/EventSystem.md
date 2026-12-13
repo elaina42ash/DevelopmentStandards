@@ -24,6 +24,7 @@ scope: General
 - [Unity 异步与 UniTask 规范](../Runtime/Async.md)：仅 Unity 项目涉及 UniTask、协程、主线程或 PlayerLoop 等具体异步实现时适用。
 - [异步业务与状态一致性规范](../Runtime/StateConsistency.md)
 - [日志与异常处理规范](../Runtime/Logging.md)
+- [Unity UI 经典 MVVM 架构与数据绑定规范](../Unity/UIMVVM.md)：Unity ViewModel 按页面激活生命周期订阅业务事实事件时适用。
 
 ## Request、Command、Action 与 Event 的语义
 
@@ -242,6 +243,7 @@ MissionSystem → 发布 GiveRewardEvent
 | Manager | 自身有效生命周期或业务会话范围 |
 | System | 所属系统及业务状态有效范围 |
 | Controller | 所属场景或实际流程范围 |
+| ViewModel | 对应页面或父级 ViewModel 的有效激活周期 |
 | View | 页面需要接收通知的有效期间 |
 | Module | 自身能力有效期间 |
 | 对象池对象 | 每次租用或激活期间 |

@@ -143,7 +143,8 @@ scope: General
 | 数据类型通用命名、只读性、所有权及传递边界 | [DataContracts.md](../Architecture/DataContracts.md) |
 | Utility、Provider、Registry、Service、DataStorage、Adapter 等支持性职责 | [SupportingRoles.md](../Architecture/SupportingRoles.md) |
 | Request、Command、Action、Event 语义及事件框架、发布订阅、分发 | [EventSystem.md](../Architecture/EventSystem.md) |
-| Controller、View、Presenter、ViewModel 等 UI 表现层职责及协作 | [UIArchitecture.md](../Architecture/UIArchitecture.md) |
+| 跨项目 UI 表现层职责、经典 MVVM 角色及 Controller 边界 | [UIArchitecture.md](../Architecture/UIArchitecture.md) |
+| Unity 经典 MVVM、数据绑定、UIContext、实例生命周期及 Unity 具体实现 | [UIMVVM.md](../Unity/UIMVVM.md) |
 | C# 命名格式、语义命名、对象命名及职责后缀索引 | [Naming.md](../Code/Naming.md) |
 | 访问修饰符、封装、公开接口、集合及程序集边界 | [AccessControl.md](../Code/AccessControl.md) |
 | Unity 项目目录、领域归属、文件拆分及生成产物保护 | [DirectoryStructure.md](../Code/DirectoryStructure.md) |

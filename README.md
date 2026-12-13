@@ -5,7 +5,7 @@
 ## 仓库内容
 
 - `AGENTS.md`：核心治理入口。Codex Home 中的用户级入口由此部署。
-- `Standards/`：30 份共享专项规范，按 Governance、Architecture、Code、Design、Runtime、Unity 分类。
+- `Standards/`：31 份共享专项规范，按 Governance、Architecture、Code、Design、Runtime、Unity 分类。
 - `VERSION`：规范体系版本。
 - `CHANGELOG.md`：正式规范变更记录。
 

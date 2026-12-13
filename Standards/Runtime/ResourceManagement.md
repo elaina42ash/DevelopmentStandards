@@ -24,6 +24,7 @@ scope: Unity
 - [异步业务与状态一致性规范](StateConsistency.md)
 - [Unity 性能与内存管理规范](Performance.md)
 - [配置数据管理规范](Configuration.md)
+- [Unity UI 经典 MVVM 架构与数据绑定规范](../Unity/UIMVVM.md)：UI Prefab 资源取得关系与 UI 实例销毁顺序。
 
 ## Unity 资源所有权及释放
 

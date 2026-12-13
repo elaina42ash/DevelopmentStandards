@@ -28,7 +28,8 @@ scope: Unity
 - [代码命名规范](../Code/Naming.md)：C# 对象类型及职责命名。
 - [类的访问权限与公开接口规范](../Code/AccessControl.md)：内部封装、公开成员和接口边界。
 - [Unity UI 对象组织与交付规范](UIObjects.md)：UI GameObject 命名、表现组件和区域容器。
-- [UI 表现层架构规范](../Architecture/UIArchitecture.md)：UI Controller、View、Presenter 的职责边界。
+- [UI 表现层架构规范](../Architecture/UIArchitecture.md)：跨项目 UI Controller、View、ViewModel 的职责边界。
+- [Unity UI 经典 MVVM 架构与数据绑定规范](UIMVVM.md)：Unity View、ViewModel、BindingScope 与 UI 实例生命周期。
 - [技术实现方案设计与评估规范](../Design/TechnicalDesign.md)：组合、继承、接口及抽象选型。
 - [异步业务与状态一致性规范](../Runtime/StateConsistency.md)：业务状态、执行状态及对象生命周期之间的一致性。
 - [Unity 异步与 UniTask 规范](../Runtime/Async.md)：Unity 异步任务及取消生命周期。

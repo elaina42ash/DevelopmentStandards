@@ -11,7 +11,7 @@ scope: Unity
 
 定义 Unity UI GameObject 的命名、静态与动态内容分类、页面及区域层级、Root 容器、表现与交互组件组织、跨岗位接口、已有结构保护及交付要求。
 
-本规范是 Unity UI 对象组织与交付事项的规则主定义。UI Controller、View、Presenter 等表现层职责遵循 [UI 表现层架构规范](../Architecture/UIArchitecture.md)；UI 状态、交互方式和界面结构变更授权遵循 [UI 与交互变更授权规范](../Governance/UIChangeAuthorization.md)；Prefab 通用对象封装及非 UI 专项规则遵循 [Unity Prefab 职责与封装规范](Prefab.md)。
+本规范是 Unity UI 对象组织与交付事项的规则主定义。UI Controller、View、ViewModel 等表现层职责遵循 [UI 表现层架构规范](../Architecture/UIArchitecture.md)及[Unity UI 经典 MVVM 架构与数据绑定规范](UIMVVM.md)；UI 状态、交互方式和界面结构变更授权遵循 [UI 与交互变更授权规范](../Governance/UIChangeAuthorization.md)；Prefab 通用对象封装及非 UI 专项规则遵循 [Unity Prefab 职责与封装规范](Prefab.md)。
 
 规则适用范围、约束性质、优先关系及例外统一遵循 [规则优先级与冲突处理规范](../Governance/RulePriority.md)；Unity 工程修改、序列化资产保护、工具使用、修改授权及专项交付遵循 [Unity 项目约束](ProjectConstraints.md)和[AI 修改与交付规范](../Governance/AgentWorkflow.md)。
 
@@ -22,7 +22,8 @@ scope: Unity
 ### 基础依赖
 
 - [Unity Prefab 职责与封装规范](Prefab.md)：Prefab 根节点、对象封装及通用跨岗位接口。
-- [UI 表现层架构规范](../Architecture/UIArchitecture.md)：Controller、View、Presenter 等表现层职责。
+- [UI 表现层架构规范](../Architecture/UIArchitecture.md)：跨项目 Controller、View、ViewModel 职责。
+- [Unity UI 经典 MVVM 架构与数据绑定规范](UIMVVM.md)：Unity UI 绑定、命令及 View/ViewModel 生命周期。
 
 ### 条件协作
 
@@ -111,7 +112,7 @@ scope: Unity
 3. **Root 可以承担结构组织职责。** Root 作为区域容器，可以具有用于组织子对象的 RectTransform，并根据实际布局需要挂载 VerticalLayoutGroup、HorizontalLayoutGroup、GridLayoutGroup、ContentSizeFitter 等布局组件。不要求每个 Root 都配置布局组件。
 4. **Root 可以承担整组表现控制所需的组件。** 当确实需要对整个区域统一控制透明度、交互阻断或其他已确认的组级表现时，可以按实际方案使用 CanvasGroup 等组件。组件存在本身不代表 Root 获得业务状态判断或业务决策职责。
 5. **Root 不承担业务逻辑。** Root 不负责业务规则、权威业务状态维护、用户交互协调或状态判断，不因新增 Root 就配套创建 Controller、Module 或其他业务脚本。页面表现及交互协调遵循[UI 表现层架构规范](../Architecture/UIArchitecture.md)。
-6. **整组表现控制由表现层按已确认状态驱动。** Controller、Presenter 或 View 可以根据明确的展示状态将 Root 作为整组表现控制目标；Root 自身不主动决定业务状态。建立 Root 分组或挂载 CanvasGroup，不代表授权新增显隐、置灰、交互锁定、射线拦截或自动恢复逻辑，具体变更仍须遵循[UI 与交互变更授权规范](../Governance/UIChangeAuthorization.md)。
+6. **整组表现控制由 View 按已确认状态驱动。** View 根据 ViewModel 提供的明确展示状态将 Root 作为整组表现控制目标；Root 自身不主动决定业务状态，Controller 不代替 View 执行页面绑定与表现更新。建立 Root 分组或挂载 CanvasGroup，不代表授权新增显隐、置灰、交互锁定、射线拦截或自动恢复逻辑，具体变更仍须遵循[UI 与交互变更授权规范](../Governance/UIChangeAuthorization.md)。
 7. **嵌套必须具有明确归类意义。** 每一层 Root 都应能说明所整理的区域及内容。区域内部确实存在独立子区域时可以继续嵌套；不得为增加树的层数而重复包裹，也不要求给每个叶子控件分别增加一层 Root。
 8. **Root 不替代业务对象。** 页面根对象、具有独立身份的业务对象、具体 UI 控件及框架规定用途的节点，继续按照自身职责命名，不因具有子对象就机械添加 Root。
 
@@ -123,7 +124,7 @@ scope: Unity
 4. **表现区域与交互区域不一致时分别组织。** 当实际交互区域大于、偏离或独立于视觉表现区域时，应根据真实空间和交互关系建立相应节点。例如 Button 负责较大的点击区域，Image 子节点负责显示较小的图标。
 5. **不按组件类型机械拆分 GameObject。** 不得仅因为一个对象同时具有 Image、Button、TMP 等多个组件，就分别建立“Image 节点”“Button 节点”“TMP 节点”。是否拆分应由对象身份、表现区域和交互区域决定。
 6. **一个 GameObject 仍只使用一个主要组件前缀。** 表现与交互组件共存时，按照该对象主要身份或交互职责选择一个前缀，不罗列所有组件；自定义业务对象仍使用中文业务名称。
-7. **交互事件遵循表现层架构。** UI 控件负责其实际交互并向对应 View 或表现协调者上报事件；业务用例、状态提交及展示交互协调遵循[UI 表现层架构规范](../Architecture/UIArchitecture.md)，本规范不重新定义 Controller、View 或 Presenter 的业务职责。
+7. **交互事件遵循经典 MVVM。** UI 控件由 View 采集，并通过明确的输入绑定或 Command 契约交给 ViewModel；业务用例由 ViewModel 调用所属 System。表现层职责遵循[UI 表现层架构规范](../Architecture/UIArchitecture.md)及[Unity UI 经典 MVVM 架构与数据绑定规范](UIMVVM.md)。
 
 组件组织示例：
 
@@ -178,5 +179,5 @@ scope: Unity
 7. **授权范围检查。** 确认没有借 UI 层级整理擅自新增显隐、置灰、交互锁定、遮罩、提示或其他 UI 行为；相关变化必须具有明确用户要求或已确认方案。
 8. **静态检查与实际验证区分。** 命名、层级文本、引用声明及接口记录可以进行静态审查；需要确认真实 RectTransform、布局、动画、交互或序列化行为时，应在真实 Unity 工程中验证，并如实说明实际验证范围。不得仅凭层级文本或脚本存在就声称运行结果已经验证。
 9. **交付信息聚焦实际变更。** 按实际任务说明修改的 UI 对象、层级和组件、跨岗位接口及维护方、手动绑定事项、受影响引用、实际执行的静态检查和 Unity 验证；不要求每个 UI 对象都创建独立交付文档。
-10. **不重复定义通用流程。** UI 状态与交互授权遵循 UIChangeAuthorization；UI Controller、View、Presenter 职责遵循 UIArchitecture；Prefab 通用对象封装遵循 Prefab；Unity 序列化资产及工具操作遵循 ProjectConstraints。本规范只补充 UI 对象本身的专业规则。
+10. **不重复定义通用流程。** UI 状态与交互授权遵循 UIChangeAuthorization；UI Controller、View、ViewModel 职责遵循 UIArchitecture 与 UIMVVM；Prefab 通用对象封装遵循 Prefab；Unity 序列化资产及工具操作遵循 ProjectConstraints。本规范只补充 UI 对象本身的专业规则。
 

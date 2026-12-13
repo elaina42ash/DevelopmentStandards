@@ -21,6 +21,7 @@ scope: Unity
 - [资源管理规范](ResourceManagement.md)
 - [对象池与实例复用规范](ObjectPooling.md)
 - [EventSystem 与事件协作规范](../Architecture/EventSystem.md)
+- [Unity UI 经典 MVVM 架构与数据绑定规范](../Unity/UIMVVM.md)：Unity ViewModel 激活周期、AsyncRelayCommand 与 UI 绑定线程约束。
 
 ## UniTask 使用规范
 

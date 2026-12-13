@@ -11,7 +11,7 @@
 规范体系采用分层职责式组织：
 
 1. 核心入口：本文件，声明核心约束、开发流程、规范索引及读取要求。
-2. 共享专项规范：`Standards/` 下按 Governance、Architecture、Code、Design、Runtime、Unity 分类的30份文档。
+2. 共享专项规范：`Standards/` 下按 Governance、Architecture、Code、Design、Runtime、Unity 分类的31份文档。
 3. 项目专用规范：由项目级 `AGENTS.md` 或按需建立的 `Standards/Project/` 承载。
 4. 局部增量规范：位于实际适用的领域、目录或对象范围，优先使用就近 `AGENTS.md`。
 
@@ -83,7 +83,7 @@
 
 ## 专项规范文档索引
 
-以下为30份共享专项规范的唯一主定义位置。表中 `General` 表示跨项目、跨引擎可复用的规则，但仍受语言、框架及明确技术条件限制；`Unity` 表示仅适用于 Unity 工程。General 文档中的 Unity 条件性实现只在 Unity 条件成立时适用。适用范围不代表规则强度或无条件必读。任务索引是初始定位依据，不是封闭清单；实际任务涉及其他职责或技术机制时必须补充读取。
+以下为31份共享专项规范的唯一主定义位置。表中 `General` 表示跨项目、跨引擎可复用的规则，但仍受语言、框架及明确技术条件限制；`Unity` 表示仅适用于 Unity 工程。General 文档中的 Unity 条件性实现只在 Unity 条件成立时适用。适用范围不代表规则强度或无条件必读。任务索引是初始定位依据，不是封闭清单；实际任务涉及其他职责或技术机制时必须补充读取。
 
 ### Governance · 协作治理
 
@@ -106,7 +106,7 @@
 | [DataContracts.md](Standards/Architecture/DataContracts.md) | General | 数据类型通用命名、只读性、所有权及传递边界；具体数据语义按主定义归口 |
 | [SupportingRoles.md](Standards/Architecture/SupportingRoles.md) | General | Utility、Provider、Registry、Service、DataStorage、Adapter |
 | [EventSystem.md](Standards/Architecture/EventSystem.md) | General | EventSystem、事件语义、发布订阅及分发 |
-| [UIArchitecture.md](Standards/Architecture/UIArchitecture.md) | General | Controller、View、Presenter、ViewModel 等表现层架构 |
+| [UIArchitecture.md](Standards/Architecture/UIArchitecture.md) | General | 跨项目 UI 表现层职责、经典 MVVM 角色及 Controller 边界 |
 
 ### Code · 代码工程
 
@@ -143,6 +143,7 @@
 | [OdinInspector.md](Standards/Unity/OdinInspector.md) | Unity | Inspector 分组、字段说明、编辑期校验、条件显示、布局及复杂对象展示 |
 | [Prefab.md](Standards/Unity/Prefab.md) | Unity | Prefab 根节点、对象封装及内部引用 |
 | [UIObjects.md](Standards/Unity/UIObjects.md) | Unity | UI GameObject 命名、静态动态标识、页面与区域层级、Root、表现与交互组件组织及跨岗位接口 |
+| [UIMVVM.md](Standards/Unity/UIMVVM.md) | Unity | 经典 MVVM、数据绑定、命令、UIContext、实例生命周期、列表及场景导航协作 |
 | [CharacterMovement.md](Standards/Unity/CharacterMovement.md) | Unity | 人物控制、输入、时间域、运动后端及相机 |
 
 ## 任务与规范读取对应关系
@@ -157,7 +158,7 @@
 | 新建状态提交 | StateCommit、CoreRoles、DataContracts、ProcessingRoles、AccessControl、TechnicalDesign；涉及并发时补 StateConsistency |
 | 开发对象池 | ObjectPooling、ResourceManagement、CoreRoles、Performance、AccessControl、DirectoryStructure；涉及异步时补 Async、StateConsistency |
 | 开发配置加载 | Configuration、DataContracts、ResourceManagement、DirectoryStructure、Async、Logging |
-| 修改 UI 交互 | UIChangeAuthorization、UIArchitecture、UIObjects、Prefab、ProjectConstraints；涉及限制或异步时补 ValidationAuthorization、StateConsistency、Async |
+| 修改 UI 交互 | UIChangeAuthorization、UIArchitecture；Unity 经典 MVVM、绑定、UIContext 或 UI 实例生命周期涉及 UIMVVM；同时按需读取 UIObjects、Prefab、ProjectConstraints；涉及限制或异步时补 ValidationAuthorization、StateConsistency、Async |
 | 修改 Prefab / Inspector | Prefab、OdinInspector、ProjectConstraints、DirectoryStructure、AccessControl、Comments |
 | 修改 Unity 工程文件、场景或序列化资产 | ProjectConstraints、AgentWorkflow、DirectoryStructure；涉及 Prefab、Inspector 或 UI 时补 Prefab、OdinInspector、UIObjects 及相关授权规范 |
 | 修改配置表、执行导表或代码生成 | Configuration、ProjectConstraints、DirectoryStructure、AgentWorkflow；涉及资源加载及释放时补 ResourceManagement、Performance |

@@ -25,6 +25,7 @@ scope: Unity
 - [Unity 异步与 UniTask 规范](Async.md)
 - [异步业务与状态一致性规范](StateConsistency.md)
 - [EventSystem 与事件协作规范](../Architecture/EventSystem.md)
+- [Unity UI 经典 MVVM 架构与数据绑定规范](../Unity/UIMVVM.md)：Unity ViewModel、BindingScope 及绑定对象的诊断边界。
 
 
 ## 适用范围与已有实现保护
@@ -61,6 +62,8 @@ scope: Unity
 | 业务 System | 允许 | 所属业务用例、系统运行错误及未由下层负责的最终诊断 |
 | 框架 System | 允许 | 自身框架契约、技术执行及运行错误 |
 | Controller / Presenter / View | 按自身职责允许 | 场景协调、交互及显示执行错误，不重复记录业务内部失败 |
+| ViewModel | 按自身职责允许 | 激活/停用、页面专属任务及展示状态执行错误，不重复记录业务 System 内部失败 |
+| BindingScope / Binding | 允许 | 绑定声明、初次同步、通知更新、控件适配及绑定生命周期错误 |
 | Module / 具有执行职责的对象 | 允许 | 本对象或能力的引用、局部行为、生命周期及执行错误 |
 | Initializer | 允许 | 实际装配、依赖及初始化错误 |
 | Factory | 允许 | 对象创建及初始化错误 |

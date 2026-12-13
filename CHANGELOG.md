@@ -89,3 +89,13 @@
 - 本文件记录的 `v1.0.0` 仍为候选基线，尚未正式发布。
 - 本次 Prefab、Odin Inspector、UIObjects 规范及相关索引和变更记录已更新至 GitHub `main`；当前更新不代表创建正式版本。
 - `VERSION` 保持 `1.0.0`；尚未创建 Git Tag 或 GitHub Release。
+
+### Unity UI 经典 MVVM 架构与数据绑定规范（候选，未发布）
+
+- 新增 `Standards/Unity/UIMVVM.md`，集中定义 Unity 经典 MVVM、数据绑定、Adapter、Converter、Validation、Command、集合、列表虚拟化、UIContext、导航请求、ModalSession、实例生命周期及资源所有权。
+- 重构 `Standards/Architecture/UIArchitecture.md`，确立跨项目经典 MVVM 角色边界，明确 Controller 独立于 MVVM，不兼任 Presenter，也不作为 View 与 ViewModel 通信的中间层。
+- 更新 AGENTS.md、RulePriority.md 与 README.md 的规范索引及数量。
+- 在 EventSystem、Logging、Async、Performance、ObjectPooling、ResourceManagement、Prefab、UIObjects、AccessControl 中增加 Unity MVVM 的条件协作引用，并修正 UIObjects 中与经典 MVVM 不一致的 Presenter 描述。
+- 保持 `VERSION` 不变；本次内容仍为候选修订，不代表已正式发布。
+
+**发布状态：** 候选修订，未创建 Commit、Tag 或 GitHub Release。

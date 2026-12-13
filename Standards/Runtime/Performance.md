@@ -26,6 +26,7 @@ scope: Unity
 - [Unity 异步与 UniTask 规范](Async.md)
 - [异步业务与状态一致性规范](StateConsistency.md)
 - [技术实现方案设计与评估规范](../Design/TechnicalDesign.md)
+- [Unity UI 经典 MVVM 架构与数据绑定规范](../Unity/UIMVVM.md)：Unity UI 列表增量更新、对象复用及虚拟化。
 
 
 ## 适用范围与性能优化原则
