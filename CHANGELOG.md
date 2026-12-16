@@ -6,7 +6,7 @@
 
 - 将 Agent 主动编译、编译诊断、项目运行及自动化测试从全面禁止调整为默认允许。
 - 明确 Unity 真实工程环境及项目正式工具链要求，禁止脱离 Unity 环境模拟编译。
-- 明确 CLI / MCP 优先及 Computer Use 禁止规则。（历史候选记录，反映当时的全面禁止方案；当前正式规则仍以 `main` 分支为准，待 v3.0.0 候选合并后再由隔离式条件允许规则取代。）
+- 明确 CLI / MCP 优先及 Computer Use 禁止规则。（历史候选记录，反映当时的全面禁止方案；该方案已由 v3.0.0 的隔离式条件允许规则取代，当前有效规则以 `Standards/Governance/AgentWorkflow.md` 为准。）
 - 允许 Agent 在当前任务及实际依赖范围内自主修复相关编译和测试问题。
 - 完善代码级、系统级和业务级验证要求，按功能规模选择测试范围。
 - 明确临时测试产物清理、正式测试保留、数据副作用保护及无进展修复循环终止条件。
@@ -124,7 +124,7 @@
 
 **版本说明：** 本次扩展改变人物移动的核心职责契约、运动数据语义及生命周期约束，按《规范文档维护与演进规范》采用 Major 版本升级。
 
-## v3.0.0 — Computer Use 隔离式使用规则（候选，待合并）
+## v3.0.0 — Computer Use 隔离式使用规则
 
 ### Computer Use 工具使用与交互隔离
 
@@ -136,4 +136,4 @@
 - 明确 Computer Use 工具许可不替代项目文件、场景、Prefab、资源、配置、外部数据及 Git 操作的既有授权要求。
 - 同步 `AGENTS.md`、`AgentWorkflow.md`、`ProjectConstraints.md`、`RulePriority.md` 与 `CharacterMovement.md`，保持工具使用规则一致。
 
-**版本说明：** 本次变更改变 Agent 的工具使用权限边界，按《规范文档维护与演进规范》采用 Major 版本升级。当前记录随主题分支提交，待 Draft Pull Request 审查；尚未合并 `main`，未创建 Git Tag 或 GitHub Release。
+**版本说明：** 本次变更改变 Agent 的工具使用权限边界，按《规范文档维护与演进规范》采用 Major 版本升级。已合并至 GitHub `main`；尚未创建 Git Tag 或 GitHub Release。
